@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ferretería Comercial Central, en Cochabamba</title>
   <meta name="description" content="Ferretería Comercial Central, en la avenida Heroínas 814. Lunes a viernes de 08:00 a 19:00. Sábado de 08:00 a 13:00. Teléfono 79799586.">
+  <meta name="theme-color" content="#8c2d49">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Ferretería Comercial Central">
   <meta property="og:description" content="En la avenida Heroínas 814. Lunes a viernes de 08:00 a 19:00. Sábado de 08:00 a 13:00.">
@@ -13,87 +14,186 @@
   <meta property="og:image" content="https://ismadavidaa.github.io/ferreteria-comercial-central/assets/fachada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Literata:opsz,wght@7..72,650;7..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HardwareStore","name":"Ferretería Comercial Central","description":"Ferretería.","telephone":"+59179799586","image":"https://ismadavidaa.github.io/ferreteria-comercial-central/assets/fachada.jpg","address":{"@type":"PostalAddress","streetAddress":"Av. Heroínas 814","addressLocality":"Cochabamba","addressCountry":"BO"},"geo":{"@type":"GeoCoordinates","latitude":-17.3913097,"longitude":-66.1510575},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"5"}}
   </script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#inicio">Comercial Central</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-    <nav id="menu">
-      <a href="#pasillo">Pasillo</a>
-      <a href="#horario">Horario</a>
-      <a href="#donde">Dónde</a>
-      <a class="btn" href="tel:+59179799586">Llamar</a>
-    </nav>
+  <a class="skip" href="#tablero">Ir a los productos</a>
+  <header class="front" id="inicio">
+    <div class="sign">
+      <svg class="paint" viewBox="0 0 620 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8d87dc"/><stop offset=".5" stop-color="#554db0"/><stop offset="1" stop-color="#7a73d0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M660 40C520 30 430 150 340 240C260 320 130 350 110 260C90 160 230 20 310 50C380 80 290 226 222 236C172 242 214 150 320 150C430 150 452 290 430 450" stroke="#39328a" stroke-width="40" transform="translate(3 6)"/>
+          <path d="M660 40C520 30 430 150 340 240C260 320 130 350 110 260C90 160 230 20 310 50C380 80 290 226 222 236C172 242 214 150 320 150C430 150 452 290 430 450" stroke="url(#p)" stroke-width="38"/>
+          <path d="M660 40C520 30 430 150 340 240C260 320 130 350 110 260C90 160 230 20 310 50C380 80 290 226 222 236C172 242 214 150 320 150C430 150 452 290 430 450" stroke="#b9b5f0" stroke-width="5" transform="translate(-6 -8)"/>
+        </g>
+      </svg>
+      <nav aria-label="Principal">
+        <a href="#tablero">Productos</a>
+        <a href="#visita">Horario</a>
+        <a href="#visita">Cómo llegar</a>
+      </nav>
+      <div class="sign-copy">
+        <h1><span>Ferretería</span> Comercial Central</h1>
+        <p>Herramientas, tubería, pintura y cemento en plena avenida Heroínas.</p>
+        <div class="actions">
+          <a class="btn" href="#tablero">Armar mi lista</a>
+          <a class="btn btn-line" href="tel:+59179799586">Llamar al 79799586</a>
+        </div>
+      </div>
+    </div>
+    <div class="band"></div>
+    <div class="doorway">
+      <img src="assets/pasillo.jpg" width="1400" height="1050" fetchpriority="high" alt="Interior de la ferretería: alicates, discos y llaves colgados en el tablero, tubos, rastrillos, sogas y baldes de látex">
+      <div class="shutter"><p data-status></p></div>
+    </div>
   </header>
+
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <p class="role">Ferretería</p>
-        <h1>El sábado, <em>a la 1.</em></h1>
-        <p class="lede">De lunes a viernes, de 08:00 a 19:00. El domingo no abre. Av. Heroínas 814. 4,8 sobre 5 reseñas.</p>
-        <p class="status" data-status>Consultando el horario…</p>
-        <a class="btn" href="tel:+59179799586">Llamar al 79799586</a>
+    <section class="shop" id="tablero">
+      <div class="shop-head">
+        <h2>Descuelga lo que necesitas</h2>
+        <p>Toca un producto para anotarlo en tu lista. Después llama y pregunta por precio y medidas antes de venir.</p>
       </div>
-      <img src="assets/fachada.jpg" width="1400" height="1400" alt="Fachada de Ferretería Comercial Central, en la avenida Heroínas">
+      <div class="shop-body">
+        <ul class="board">
+          <li class="wide">
+            <button class="card" type="button" aria-pressed="false" data-item="Tubos">
+              <img src="assets/productos/tubos.jpg" width="800" height="500" alt="" loading="lazy">
+              <span class="card-name">Tubos</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Alicates">
+              <img src="assets/productos/alicates.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Alicates</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Llaves combinadas">
+              <img src="assets/productos/llaves.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Llaves combinadas</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Discos y cepillos">
+              <img src="assets/productos/discos.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Discos y cepillos</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Conexiones de tubería">
+              <img src="assets/productos/conexiones.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Conexiones de tubería</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li class="wide">
+            <button class="card" type="button" aria-pressed="false" data-item="Rastrillos y palas">
+              <img src="assets/productos/rastrillos.jpg" width="800" height="500" alt="" loading="lazy">
+              <span class="card-name">Rastrillos y palas</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Látex">
+              <img src="assets/productos/latex.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Látex</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Sogas y cables">
+              <img src="assets/productos/sogas.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Sogas y cables</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Malla de alambre">
+              <img src="assets/productos/malla.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Malla de alambre</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="card" type="button" aria-pressed="false" data-item="Cemento">
+              <img src="assets/productos/cemento.jpg" width="400" height="500" alt="" loading="lazy">
+              <span class="card-name">Cemento</span>
+              <span class="card-mark" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+        <aside class="list" id="lista" aria-labelledby="lista-titulo">
+          <h3 id="lista-titulo">Mi lista</h3>
+          <p class="list-empty" data-empty>Todavía no anotaste nada.</p>
+          <ul data-list></ul>
+          <form data-add>
+            <label for="otro">¿Falta algo?</label>
+            <div>
+              <input id="otro" name="otro" type="text" maxlength="80" autocomplete="off" placeholder="3 codos de media">
+              <button type="submit">Anotar</button>
+            </div>
+          </form>
+          <a class="btn" href="tel:+59179799586">Llamar al 79799586</a>
+          <p class="list-note">Ten la lista a mano cuando llames.</p>
+          <p class="sr" role="status" data-live></p>
+        </aside>
+      </div>
     </section>
 
-    <section class="aisle" id="pasillo">
-      <img src="assets/pasillo.jpg" width="1400" height="1050" alt="Pasillo de Ferretería Comercial Central, con herramientas, tubos y bolsas">
-      <div>
-        <h2>El pasillo.</h2>
-        <blockquote>
-          <p>Productos variados y buena disposición del que atiende</p>
-          <p class="who">Manu Suarez</p>
-        </blockquote>
-        <blockquote>
-          <p>Buen servicio</p>
-          <p class="who">Brayan Joel Lafuente Sandy</p>
-        </blockquote>
-      </div>
+    <section class="words" aria-label="Reseñas de clientes">
+      <figure>
+        <blockquote>Productos variados y buena disposición del que atiende</blockquote>
+        <figcaption>Manu Suarez</figcaption>
+      </figure>
+      <figure class="small">
+        <blockquote>Buen servicio</blockquote>
+        <figcaption>Brayan Joel Lafuente Sandy</figcaption>
+      </figure>
+      <p class="score"><b>4,8</b> de 5 en Google, con 5 reseñas</p>
     </section>
 
-    <section class="sample">
-      <div>
-        <h2>De muestra.</h2>
-        <p>Cable, látex, candado y tubo. Estos montos no están en la ficha.</p>
-      </div>
-      <ul class="slip">
-        <li><span>Cable, el metro</span><b>6</b></li>
-        <li><span>Balde de látex</span><b>160</b></li>
-        <li><span>Candado</span><b>22</b></li>
-        <li><span>Tubo</span><b>12</b></li>
-      </ul>
-    </section>
-
-    <section class="visit">
-      <div id="horario">
-        <h2>La semana.</h2>
-        <ol class="hours">
-          <li data-days="1,2,3,4,5"><span>Lunes a viernes</span><strong>08:00 – 19:00</strong></li>
-          <li data-day="6"><span>Sábado</span><strong>08:00 – 13:00</strong></li>
-          <li data-day="0"><span>Domingo</span><strong>Cerrado</strong></li>
-        </ol>
-      </div>
-      <div class="where" id="donde">
-        <h2>Heroínas</h2>
-        <p>En el mapa queda en la avenida Heroínas 814.</p>
-        <p>Plus code JR5X+FH.</p>
-        <p class="phone"><a href="tel:+59179799586">79799586</a></p>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-17.3913097,-66.1510575">Cómo llegar</a>
+    <section class="visit" id="visita">
+      <img src="assets/fachada.jpg" width="1400" height="1400" loading="lazy" alt="Fachada de la ferretería, con letrero blanco y vino, en el número 814 de la avenida Heroínas">
+      <div class="visit-copy">
+        <h2>Busca el 814 de la Heroínas</h2>
+        <p>Letrero blanco con franja vino y un balde de látex colgado en la puerta.</p>
+        <dl class="hours">
+          <div data-days="1,2,3,4,5"><dt>Lunes a viernes</dt><dd>08:00 – 19:00</dd></div>
+          <div data-days="6"><dt>Sábado</dt><dd>08:00 – 13:00</dd></div>
+          <div data-days="0"><dt>Domingo</dt><dd>Cerrado</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-17.3913097,-66.1510575" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn-line" href="tel:+59179799586">Llamar al 79799586</a>
+        </div>
       </div>
     </section>
     <iframe title="Mapa de Ferretería Comercial Central" src="https://maps.google.com/maps?q=-17.3913097,-66.1510575&amp;z=17&amp;output=embed" loading="lazy"></iframe>
   </main>
+
   <footer>
-    <p>Ferretería Comercial Central, Av. Heroínas 814, Cochabamba</p>
-    <p>Horario, teléfono, dirección, reseñas y fotos salen de la ficha de Google. Los precios son una muestra.</p>
+    <p>Ferretería Comercial Central</p>
+    <p>Av. Heroínas 814, Cochabamba</p>
   </footer>
-  <a class="call-float" href="tel:+59179799586">Llamar</a>
+
+  <div class="dock">
+    <a href="tel:+59179799586">Llamar</a>
+    <a href="#lista">Mi lista <span data-count>0</span></a>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

@@ -50,38 +50,64 @@ function renderStatus() {
   const day = days[map.weekday];
   const mins = Number(map.hour) * 60 + Number(map.minute);
   el.textContent = statusFor(day, mins);
-  document.querySelectorAll("[data-day], [data-days]").forEach((row) => {
-    const list = (row.dataset.days || row.dataset.day).split(",").map(Number);
+  // La persiana de la portada baja cuando la tienda está cerrada.
+  const isOpen = schedule[day].some(([open, close]) => mins >= open && mins < close);
+  document.querySelector(".front").classList.toggle("is-closed", !isOpen);
+  document.querySelectorAll("[data-days]").forEach((row) => {
+    const list = row.dataset.days.split(",").map(Number);
     row.classList.toggle("is-today", list.includes(day));
   });
 }
 
-function setupHeader() {
-  const toggle = document.querySelector(".nav-toggle");
-  const menu = document.querySelector("#menu");
-  const hero = document.querySelector(".hero");
-  const cue = hero ? hero.querySelector(".btn") || hero : null;
-  const float = document.querySelector(".call-float");
-  if (!toggle || !menu) return;
-  toggle.addEventListener("click", () => {
-    const open = menu.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
+function setupList() {
+  const picked = [];
+  const cards = [...document.querySelectorAll("[data-item]")];
+  const listEl = document.querySelector("[data-list]");
+  const empty = document.querySelector("[data-empty]");
+  const count = document.querySelector("[data-count]");
+  const live = document.querySelector("[data-live]");
+  const form = document.querySelector("[data-add]");
+
+  function render() {
+    listEl.replaceChildren(...picked.map((name) => {
+      const li = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Quitar";
+      remove.setAttribute("aria-label", "Quitar " + name);
+      remove.addEventListener("click", () => {
+        toggle(name);
+        form.elements.otro.focus({ preventScroll: true });
+      });
+      li.append(label, remove);
+      return li;
+    }));
+    cards.forEach((card) => card.setAttribute("aria-pressed", String(picked.includes(card.dataset.item))));
+    empty.hidden = picked.length > 0;
+    count.textContent = picked.length;
+  }
+
+  function toggle(name) {
+    const at = picked.indexOf(name);
+    if (at >= 0) picked.splice(at, 1);
+    else picked.push(name);
+    live.textContent = name + (at >= 0 ? " salió de tu lista" : " está en tu lista");
+    render();
+  }
+
+  cards.forEach((card) => card.addEventListener("click", () => toggle(card.dataset.item)));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = form.elements.otro;
+    const name = input.value.trim();
+    if (name && !picked.includes(name)) toggle(name);
+    input.value = "";
   });
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
-  });
-  const onScroll = () => {
-    if (!float || !cue) return;
-    float.classList.toggle("is-visible", cue.getBoundingClientRect().bottom < 72);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("hashchange", onScroll);
-  onScroll();
+  render();
 }
 
 renderStatus();
-setupHeader();
+setupList();
 setInterval(renderStatus, 60000);
